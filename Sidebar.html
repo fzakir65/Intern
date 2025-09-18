@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collapsible Sidebar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+    }
+
+    /* Sidebar styles */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 250px;
+      height: 100%;
+      background: #222;
+      color: white;
+      transform: translateX(-250px);
+      transition: transform 0.3s ease;
+      padding: 20px 10px;
+      box-sizing: border-box;
+      z-index: 1002;
+    }
+
+    .sidebar.active {
+      transform: translateX(0);
+    }
+
+    .sidebar .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sidebar .logo .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fde68a;
+      letter-spacing: -0.02em;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 10px 0;
+      display: block;
+      align-items: center;
+    }
+    .nav-list {
+      padding: 6px 4px;
+      margin-top: 6px;
+    }
+
+    .nav-list li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #e6edf3;
+      transition: background 0.18s, color 0.18s, transform 0.12s;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .nav-list li a svg {
+      flex-shrink: 0;
+    }
+
+    .nav-list li a:hover {
+      background: linear-gradient(90deg, rgba(251,146,60,0.08), rgba(253,230,138,0.06));
+      color: #fde68a;
+      transform: translateX(4px);
+    }
+
+    .nav-list li a:focus {
+      outline: 2px solid rgba(253,230,138,0.18);
+      outline-offset: 3px;
+      background: rgba(253,230,138,0.04);
+    }
+
+    /* Nav item entrance animation (hidden by default) */
+    .nav-list li {
+      transform: translateX(-12px);
+      opacity: 0;
+      transition: transform 260ms cubic-bezier(.2,.9,.3,1), opacity 260ms ease;
+    }
+
+    .nav-list li:nth-child(1) { transition-delay: 0s; }
+    .nav-list li:nth-child(2) { transition-delay: 60ms; }
+    .nav-list li:nth-child(3) { transition-delay: 120ms; }
+    .nav-list li:nth-child(4) { transition-delay: 180ms; }
+    .nav-list li:nth-child(5) { transition-delay: 240ms; }
+
+    /* When sidebar opens, reveal nav items */
+    .sidebar.active .nav-list li {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    /* Overlay behind the sidebar when open */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+      z-index: 900;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Toggle button */
+    .toggle-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      background: linear-gradient(90deg,#fb923c,#f97316);
+      border: none;
+      padding: 10px;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      font-size: 16px;
+      border-radius: 50%;
+      transition: transform 0.12s, box-shadow 0.12s;
+      z-index: 1100;
+      box-shadow: 0 8px 20px rgba(249,115,22,0.18);
+    }
+
+    .toggle-btn svg { filter: drop-shadow(0 1px 0 rgba(0,0,0,0.06)); }
+
+    .toggle-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(249,115,22,0.18); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 200px;
+        transform: translateX(-200px);
+      }
+      .sidebar.active {
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="toggle-btn" aria-label="Toggle sidebar" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h18M3 6h18M3 18h18" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="overlay" aria-hidden="true"></div>
+
+  <div class="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="logo">
+      <div class="brand">My Logo</div>
+    </div>
+    <ul class="nav-list">
+      <li>
+        <a href="index.html">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11.5L12 4l9 7.5" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Home</span>
+        </a>
+      </li>
+      <li>
+        <a href="about.html">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16M4 12h16M4 18h16" stroke="#FB923C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>About</span>
+        </a>
+      </li>
+      <li>
+        <a href="contact.html">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15v4a2 2 0 0 1-2 2h-4" stroke="#F87171" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 8v-4a2 2 0 0 1 2-2h4" stroke="#F87171" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Contact</span>
+        </a>
+      </li>
+      <li>
+        <a href="settings.html">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="3" stroke="#FDAB5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.4 15a7 7 0 0 0 0-6" stroke="#FDAB5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Settings</span>
+        </a>
+      </li>
+      <li>
+        <a href="help.html">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="#FB7185" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Help</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    (function(){
+      const toggleBtn = document.querySelector('.toggle-btn');
+      const sidebar = document.querySelector('.sidebar');
+      const overlay = document.querySelector('.overlay');
+
+      function openSidebar() {
+        sidebar.classList.add('active');
+        overlay.classList.add('active');
+        toggleBtn.classList.add('open');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        overlay.setAttribute('aria-hidden', 'false');
+        // focus first link for keyboard users after animation
+        const firstLink = sidebar.querySelector('.nav-list a');
+        if (firstLink) setTimeout(() => firstLink.focus(), 260);
+        // debug
+        console.log('Sidebar opened');
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        toggleBtn.classList.remove('open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        overlay.setAttribute('aria-hidden', 'true');
+        toggleBtn.focus();
+        console.log('Sidebar closed');
+      }
+
+      toggleBtn.addEventListener('click', function(){
+        if (sidebar.classList.contains('active')) closeSidebar(); else openSidebar();
+      });
+
+      // Keyboard activation for toggle button
+      toggleBtn.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (sidebar.classList.contains('active')) closeSidebar(); else openSidebar();
+        }
+      });
+
+      overlay.addEventListener('click', closeSidebar);
+
+      // Close on Escape
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape' && sidebar.classList.contains('active')) closeSidebar();
+      });
+    })();
+  </script>
+
+</body>
+</html>

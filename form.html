@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form</title>
+  <!-- Google Font for modern look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #f87171, #fb923c, #fde68a, #fb923c, #f87171);
+      background-size: 300% 300%;
+      animation: animated-gradient 8s ease-in-out infinite;
+    }
+
+    @keyframes animated-gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .contact-form {
+      background: rgba(255,255,255,0.85);
+      padding: 32px 36px;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(251,146,60,0.15), 0 1.5px 8px rgba(0,0,0,0.07);
+      width: 100%;
+      max-width: 480px;
+      transition: transform 0.2s cubic-bezier(.4,2,.6,1), box-shadow 0.2s;
+      backdrop-filter: blur(8px);
+      animation: fadein 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .contact-form:hover {
+      transform: translateY(-6px) scale(1.012);
+      box-shadow: 0 20px 60px rgba(251,146,60,0.18), 0 2px 12px rgba(0,0,0,0.10);
+    }
+
+    .contact-form h2 {
+      margin-bottom: 22px;
+      text-align: center;
+      color: #f87171;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5em;
+    }
+    .contact-form h2 svg {
+      vertical-align: middle;
+      margin-bottom: 2px;
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #f87171;
+      letter-spacing: 0.01em;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1.5px solid #fbbf24;
+      border-radius: 10px;
+      font-size: 17px;
+      background: rgba(255,255,255,0.7);
+      transition: border 0.3s, box-shadow 0.3s;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #fb923c;
+      box-shadow: 0 0 8px rgba(251, 146, 60, 0.18);
+      outline: none;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .error {
+      color: #e11d48;
+      font-size: 14px;
+      display: none;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      background: linear-gradient(90deg, #f87171, #fb923c, #fde68a);
+      color: white;
+      font-size: 19px;
+      font-weight: 900;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      box-shadow: 0 2px 10px rgba(251,146,60,0.13);
+      transition: all 0.3s cubic-bezier(.4,2,.6,1);
+      margin-top: 8px;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(90deg, #fb923c, #f87171, #fde68a);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 24px rgba(251,146,60,0.18);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .contact-form {
+        padding: 16px 6px;
+      }
+      .contact-form h2 {
+        font-size: 1.3rem;
+      }
+      .submit-btn {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form class="contact-form" id="contactForm">
+    <h2>
+      <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="margin-right:4px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 10.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7.5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 21l4-4m0 0l-4-4m4 4H9"/></svg>
+      Contact Us
+    </h2>
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+      <div class="error" id="nameError">Full Name is required</div>
+    </div>
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email">
+      <div class="error" id="emailError">Enter a valid email address</div>
+    </div>
+    <div class="form-group">
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" placeholder="Enter subject">
+      <div class="error" id="subjectError">Subject is required</div>
+    </div>
+    <div class="form-group">
+      <label for="message">Message</label>
+      <textarea id="message" placeholder="Type your message"></textarea>
+      <div class="error" id="messageError">Message is required</div>
+    </div>
+    <button type="submit" class="submit-btn">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="vertical-align:middle;margin-right:6px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+      Send Message
+    </button>
+  </form>
+
+  <script>
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      let valid = true;
+
+      // Full Name validation
+      const name = document.getElementById('name');
+      const nameError = document.getElementById('nameError');
+      if (name.value.trim() === "") {
+        nameError.style.display = "block";
+        valid = false;
+      } else {
+        nameError.style.display = "none";
+      }
+
+      // Email validation
+      const email = document.getElementById('email');
+      const emailError = document.getElementById('emailError');
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
+      if (!email.value.match(emailPattern)) {
+        emailError.style.display = "block";
+        valid = false;
+      } else {
+        emailError.style.display = "none";
+      }
+
+      // Subject validation
+      const subject = document.getElementById('subject');
+      const subjectError = document.getElementById('subjectError');
+      if (subject.value.trim() === "") {
+        subjectError.style.display = "block";
+        valid = false;
+      } else {
+        subjectError.style.display = "none";
+      }
+
+      // Message validation
+      const message = document.getElementById('message');
+      const messageError = document.getElementById('messageError');
+      if (message.value.trim() === "") {
+        messageError.style.display = "block";
+        valid = false;
+      } else {
+        messageError.style.display = "none";
+      }
+
+      // If all valid
+      if (valid) {
+        alert("Form submitted successfully!");
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
